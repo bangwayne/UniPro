@@ -1,0 +1,170 @@
+dataset_path: "./datasets"
+num_ref: ${model.model.object_summarizer.num_ref}
+dataset_list: ["AbdomenCT-1K", "chaos","MM", "LITS", "KITS","Breast_cancer","BKAI_POLY","LASCARQS","Chest_Xray_Masks_and_Labels","ISIC"]
+dataset_weight: {
+  "AbdomenCT-1K":                  0.4,
+  "chaos":                         0.5,
+  "MM":                            2,
+  "LITS":                          2,
+  "KITS":                          2,
+  "Breast_cancer":                 1,
+  "BKAI_POLY":                     1,
+  "LASCARQS":                      0.2,
+  "Chest_Xray_Masks_and_Labels":   0.5,
+  "ISIC":                          0.5,
+}
+data_config:
+  AbdomenCT-1K:
+    ndim: 3
+    unique_labels: [1, 2, 3, 4]
+    query_mapping:
+      1: [1,  "Liver"]
+      2: [2,  "Kidney"]
+      3: [5,  "Stomach"]
+      4: [6,  "Pancreas"]
+
+  chaos:
+    ndim: 3
+    unique_labels: [1, 2, 3, 4]
+    query_mapping:
+      1: [1,  "Liver"]
+      2: [2,  "Right Kidney"]
+      3: [3,  "Left Kidney"]
+      4: [4,  "Spleen"]
+
+  MM:
+    ndim: 3
+    unique_labels: [1, 2, 3]
+    query_mapping:
+      1: [7,  "Right Ventricle"]
+      2: [8,  "Myocardium"]
+      3: [9,  "Left Ventricle"]
+
+  LASCARQS:
+    ndim: 3
+    unique_labels: [6]
+    query_mapping:
+      6: [10, "Left Atrium"]
+
+  LITS:
+    ndim: 3
+    unique_labels: [2]
+    query_mapping:
+      2: [11, "Liver Tumor"]
+
+  KITS:
+    ndim: 3
+    unique_labels: [2]
+    query_mapping:
+      2: [12, "Kidney Tumor"]
+
+  BKAI_POLY:
+    ndim: 2
+    unique_labels: [100, 200]
+    query_mapping:
+      100: [13, "Neoplastic Polyps"]
+      200: [14, "Non-neoplastic Polyps"]
+
+  Chest_Xray_Masks_and_Labels:
+    ndim: 2
+    unique_labels: [255]
+    query_mapping:
+      255: [15, "Lung"]
+
+  ISIC:
+    ndim: 2
+    unique_labels: [255]
+    query_mapping:
+      255: [16, "Skin Lesion"]
+
+  Breast_cancer:
+    ndim: 2
+    unique_labels: [255]
+    query_mapping:
+      255: [17, "Breast Tumor"]
+
+  BTCV:
+    ndim: 3
+    unique_labels: [1, 2, 3, 4]
+    query_mapping:
+      1: [1,  "Liver"]
+      2: [2,  "Kidney"]
+      3: [5,  "Stomach"]
+      4: [6,  "Pancreas"]
+
+  MnM2:
+    ndim: 3
+    unique_labels: [1, 2, 3]
+    query_mapping:
+      1: [7,  "Right Ventricle"]
+      2: [8,  "Myocardium"]
+      3: [9,  "Left Ventricle"]
+
+  ACDC:
+    ndim: 3
+    unique_labels: [1, 2, 3]
+    query_mapping:
+      1: [7,  "Right Ventricle"]
+      2: [8,  "Myocardium"]
+      3: [9,  "Left Ventricle"]
+
+  Uwaterloo_skin_cancer:
+    ndim: 2
+    unique_labels: [1]
+    query_mapping:
+      1: [16, "Skin Lesion"]
+
+  BUS:
+    ndim: 2
+    unique_labels: [1]
+    query_mapping:
+      1: [17, "Breast Tumor"]
+
+  KPI:
+    ndim: 2
+    unique_labels: [255]
+    query_mapping:
+      255: [18, "Glomeruli"]
+
+  PAPILA:
+    ndim: 2
+    unique_labels: [255]
+    query_mapping:
+      255: [19, "Optic Disc"]
+
+  Pancreas:
+    ndim: 3
+    unique_labels: [2]
+    query_mapping:
+      2: [20, "Pancreas Tumor"]
+
+  DRIVE:
+    ndim: 2
+    unique_labels: [255]
+    query_mapping:
+      255: [21, "Retinal Vessel"]
+
+  OAIZIB:
+    ndim: 2
+    unique_labels: [128, 255]
+    query_mapping:
+      128: [22, "Knee Bone Inner"]
+      255: [23, "Knee Bone Outer"]
+
+  BraTS:
+    ndim: 2
+    unique_labels: [255]
+    query_mapping:
+      255: [24, "Brain Tumor"]
+
+  BraTS20:
+    ndim: 3
+    unique_labels: [1]
+    query_mapping:
+      1: [24, "Brain Tumor"]
+
+  Glas:
+    ndim: 2
+    unique_labels: [255]
+    query_mapping:
+      255: [25, "Gland"]

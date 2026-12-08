@@ -6,7 +6,7 @@
 <p>
   <a href="https://arxiv.org/abs/2610.06938"><img src="https://img.shields.io/badge/NeurIPS-2026-2563eb" alt="NeurIPS 2026"></a>
   <a href="https://arxiv.org/abs/2610.06938"><img src="https://img.shields.io/badge/arXiv-2610.06938-b31b1b" alt="arXiv paper"></a>
-  <a href="#code-release"><img src="https://img.shields.io/badge/Code-In%20Preparation-d97706" alt="Code in preparation"></a>
+  <a href="#getting-started"><img src="https://img.shields.io/badge/Code-Available-16a34a" alt="Code available"></a>
 </p>
 
 
@@ -42,11 +42,96 @@ UniPro brings automatic prediction, reference-guided segmentation, interactive c
 - **Two-stage training.** Joint training across semantic, in-context, and interactive tasks is followed by propagation adaptation with bidirectional and 3D consistency supervision.
 - **Evaluation on 14 medical imaging datasets.** Experiments cover diverse modalities and anatomies, with fewer clicks and slices requiring correction in simulated interactive 3D editing.
 
-## Code release
+## Getting started
 
-> [!NOTE]
-> **The code is currently being organized and documented for public release.**
-> We will publish the implementation and usage instructions in this repository once they are ready. Thank you for your interest and patience!
+### Environment
+
+Use Python 3.10 with PyTorch 1.13.1 and torchvision 0.14.1. Install PyTorch for your CUDA environment first, then run `pip install -r requirements.txt`.
+
+### Datasets
+
+Please download the original datasets from their official websites and organize them as follows. 3D volumes are stored as `.nii.gz` and 2D images as `.png`; each mask uses the image name with a `_gt` suffix.
+
+```
+└── datasets
+     ├── MM
+     │   └── Data
+     │       ├── train
+     │       │   ├── image
+     │       │   │   └── patient001.nii.gz
+     │       │   └── annotations
+     │       │       └── patient001_gt.nii.gz
+     │       └── test
+     │           ├── image
+     │           ├── annotations
+     │           └── one_shot_ref.json
+     ├── ISIC
+     │   └── Data
+     │       ├── train
+     │       │   ├── image
+     │       │   │   └── ISIC_0000000.png
+     │       │   └── annotations
+     │       │       └── ISIC_0000000_gt.png
+     │       └── test
+     ...
+```
+
+The datasets used for training, their sampling weights, and the label-to-query mapping of each dataset are set in `unipro/config/data/datasets.yaml`.
+
+### Training
+
+The training configurations are under `unipro/config/train_config.yaml`. The model configurations are under `unipro/config/model`.
+
+Stage 1 (unified multi-mode pretraining):
+
+```bash
+python train_stage1.py data.dataset_path=/path/to/datasets
+```
+
+Stage 2 (propagation-specific adaptation), initialized from the stage-1 checkpoint:
+
+```bash
+python train_stage2.py data.dataset_path=/path/to/datasets training.stage1_pretrained=/path/to/stage1/latest_moe_model.pth
+```
+
+Checkpoints are written to `exp/<run_id>_stage1` and `exp/<run_id>_stage2`. Both stages are run in sequence by `sh run_train.sh`.
+
+### Evaluation
+
+The testing configurations are under `unipro/config/eval_config.yaml`.
+
+2D (slice-level) evaluation of semantic (`1`), in-context (`2`), and interactive (`3`) segmentation:
+
+```bash
+python test_2d.py --ckpt /path/to/checkpoint.pth --dataset-name MM --dataset-path /path/to/datasets --click-mode 1 --gpus 0,1
+```
+
+3D propagation from a 2D seed slice. `--init-mode` selects how the seed slice is segmented (`1` semantic, `2` in-context, `3` interactive):
+
+```bash
+python test_propagation.py --ckpt /path/to/checkpoint.pth --dataset-data-dir /path/to/datasets/MM/Data --data-name MM \
+    --all-organs --init-mode 3 --init-iter-num 1 --gpus 0,1 --ignore-empty-gt
+```
+
+Both evaluations are run by `sh run_eval.sh /path/to/checkpoint.pth MM`.
+
+In-context evaluation uses one reference. Place `one_shot_ref.json` in `<dataset>/Data/test/`, with one entry pointing to a separate annotated reference:
+
+```json
+{
+  "reference001": {
+    "image_path": "/path/to/datasets/MM/Data/train/image/reference001.nii.gz",
+    "mask_path": "/path/to/datasets/MM/Data/train/annotations/reference001_gt.nii.gz",
+    "ndim": 3
+  }
+}
+```
+
+Use `ndim: 2` for a two-dimensional image and mask pair.
+
+### Model weights
+
+The model weights will be released soon.
 
 ## Citation
 

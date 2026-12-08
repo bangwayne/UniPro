@@ -1,0 +1,8 @@
+__pycache__/
+*.pyc
+*.pth
+/exp/
+/outputs/
+/tb_log/
+/datasets/
+/weights/

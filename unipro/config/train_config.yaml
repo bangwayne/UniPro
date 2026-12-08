@@ -1,0 +1,72 @@
+defaults:
+  - _self_
+  - data: base
+  - model: base
+
+training:
+  iter_num: 3
+  iter_num_mode1: 3
+  iter_num_mode2: 3
+  anchor_pinning: true
+  training_click_mode: ['1', '2', '3']
+  sampling_probs: [0.4, 0.3, 0.3]
+  click_loss_weight: 0.8
+  num_ref: 1
+  empty_queue_ratio: 0.2
+  empty_loss_bce_weight: 1.0
+  empty_loss_weight: 20
+  loss_3d_weight: 20.0
+  use_whole_volume: true
+  precompute_overlapped_queues: true
+  use_metadata_cache: true
+  queue_size: 8
+  queue_overlap: 2
+
+  node_rank: 0
+  num_nodes: 1
+  work_dir: "./exp"
+  resume: null
+  port: '9993'
+  gpus: [0,1,2,3,4,5,6]
+  init_method: "env://"
+  bucket_cap_md: 25
+  epochs: 100
+  batch_size: 8
+  num_workers: 4
+  use_amp: true
+  dataloader_timeout: 300
+  debug_mode: false
+  initial_loss_weight: 1.0
+  propagation_num_ref: 5
+  run_id: ""
+  model_save_path: ""
+  ngpus: ""
+
+  stage1_pretrained: null
+  stage2_resume: null
+  max_queues_per_dataset: 0
+  stage2_epochs: 50
+  stage2_batch_size: 1
+  stage2_enable_aux_2d: true
+  stage2_aux_batch_size: 2
+  stage2_aux_every_n_steps: 5
+  stage2_aux_weight: 0.2
+  stage2_init_weight: 0.2
+  stage2_prop_weight: 1.0
+  stage2_seed_switch_epoch: 25
+  stage2_enable_backward_prop: true
+  stage2_backward_weight: 0.7
+  stage2_backward_gt_anchor_weight: 5.0
+  stage2_freeze_backbone: true
+
+solver:
+  base_lr: 0.0001
+  weight_decay: 0.0
+  warmup_epochs: 5
+  end_lr_ratio: 0.1
+
+stage2_solver:
+  base_lr: 0.00005
+  weight_decay: 0.0
+  warmup_epochs: 0
+  end_lr_ratio: 0.1

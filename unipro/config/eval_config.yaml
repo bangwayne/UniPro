@@ -1,0 +1,12 @@
+defaults:
+  - _self_
+  - data: base
+  - model: base
+
+testing:
+  iter_num: 1
+  testing_click_mode: ['1']
+  num_ref: 2
+  anchor_pinning: true
+  confidence_gate_queue: true
+  area_change_threshold: 0.15
